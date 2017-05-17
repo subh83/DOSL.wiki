@@ -2,8 +2,15 @@
 
 Welcome to the DOSL wiki! This page is under construction.
 
-<p align="center">
-  <img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png" width="200"/>
-  <img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_30000.png" width="200"/>
-  <img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d__path.png" width="200"/>
-</p>
+<p align="center"><table border=0>
+ <tr>
+  <td><img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png" width="200"/></td>
+  <td><img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_30000.png" width="200"/></td>
+  <td><img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d__path.png" width="200"/></td>
+ </tr>
+ <tr>
+  <td>10000 vertices expanded</td>
+  <td>30000 vertices expanded</td>
+  <td>Final path</td>
+ </tr>
+</table></p>
