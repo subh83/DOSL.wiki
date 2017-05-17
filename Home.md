@@ -3,6 +3,6 @@
 Welcome to the DOSL wiki! This page is under construction.
 
 <p align="center">
-  <img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png" width="350"/>
-  <img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png" width="350"/>
+  <img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png" width="200"/>
+  <img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png" width="200"/>
 </p>
