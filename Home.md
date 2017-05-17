@@ -2,4 +2,7 @@
 
 Welcome to the DOSL wiki! This page is under construction.
 
-![alt image](http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png "Title")
+<p align="center">
+  <img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png" width="350"/>
+  <img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png" width="350"/>
+</p>
