@@ -1,5 +1,3 @@
-## Quick Reference to the Members of the Two Main Class Templates Provided by DOSL:
--------------------------------------------------------------------------------
 
 ### Exemplified using ```AStar``` algorithm:
 
