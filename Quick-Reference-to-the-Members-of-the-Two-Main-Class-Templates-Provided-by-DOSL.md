@@ -1,7 +1,7 @@
 
 ### Exemplified using ```AStar``` algorithm:
 
-The class from which user-defined node should be derived:
+The class template from which user-defined node should be derived:
 
 ```C++
 template <class nodeType, class costType=double>
@@ -25,10 +25,13 @@ public:
     inline void print (std::string head="", std::string tail="") {  _dosl_printf(_GREEN "%s (%x) %s" GREEN_, head.c_str(), this, tail.c_str()); }
     // Derived functions. Can also be directly overwritten.
     inline CostType getHeapKey (double subopEps) { return (G + (CostType)(subopEps*getHeuristics())); }
+    
+    // -----------------------------------------------------
+    // other member functions not to be over-written by user...
 };
 ```
 
-The class from which the main search problem class should be derived:
+The class template from which the main search problem class should be derived:
 
 ```C++
 template <class nodeType, class costType=double>
@@ -69,5 +72,8 @@ public:
         // for compatibility with S-star
             UNEXPANDED = 0
     };
+    
+    // -----------------------------------------------------
+    // other member functions not to be over-written by user...
 };
 ```
