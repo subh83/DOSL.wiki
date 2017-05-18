@@ -2,7 +2,7 @@
 
 Welcome to the DOSL wiki! This page is under construction.
 
-Quick Reference to the Members of the Two Main Class Templates Provided by DOSL:
+## Quick Reference to the Members of the Two Main Class Templates Provided by DOSL:
 -------------------------------------------------------------------------------
 
 ### Exemplified using ```AStar``` algorithm:
