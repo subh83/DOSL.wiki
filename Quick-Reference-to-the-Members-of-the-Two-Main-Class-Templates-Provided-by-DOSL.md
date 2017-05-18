@@ -57,5 +57,16 @@ public:
     inline virtual void print (NodeType &n, std::string head) { n.print(head); }
     // Derived functions. Can also be directly overwritten.
     inline virtual CostType getHeapKey (NodeType& n) { return (n.G + (CostType)(SubopEps*getHeuristics(n))); }
+    
+    // used by the 'Event' member:
+    enum nodeEventType {
+        // Expanded: bit 0
+            EXPANDED = 1,
+        // Heap event: bits 1, 2
+            HEAP = 2+4,
+            PUSHED = 2, UPDATED = 4, POPPED = 2+4,
+        // for compatibility with S-star
+            UNEXPANDED = 0
+    };
 };
 ```
