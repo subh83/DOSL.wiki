@@ -58,6 +58,7 @@ public:
     // Derived functions. Can also be directly overwritten.
     inline virtual CostType getHeapKey (NodeType& n) { return (n.G + (CostType)(SubopEps*getHeuristics(n))); }
     
+    // -----------------------------------------------------
     // used by the 'Event' member:
     enum nodeEventType {
         // Expanded: bit 0
