@@ -8,7 +8,10 @@ template <class nodeType, class costType=double>
 class AStarNode
 {
 public:
-    // ----------------------------------------------------------------------
+    typedef costType  CostType;
+    typedef nodeType  NodeType;
+    
+    // -----------------------------------------------------
     // Functions to be overwritten by user node type
     //      (need not be virtual since use is of only derived class members).
     inline int getHashBin (void) { return (0); }
@@ -32,6 +35,10 @@ template <class nodeType, class costType=double>
 class AStarProblem
 {
 public:
+    typedef costType  CostType;
+    typedef nodeType  NodeType;
+
+    // -----------------------------------------------------
     // parameters for problem
     double SubopEps;
     
