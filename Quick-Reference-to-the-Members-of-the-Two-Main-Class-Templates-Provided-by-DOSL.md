@@ -59,7 +59,7 @@ public:
     inline virtual CostType getHeapKey (NodeType& n) { return (n.G + (CostType)(SubopEps*getHeuristics(n))); }
     
     // -----------------------------------------------------
-    // used by the 'Event' member:
+    // used by the 'nodeEvent' member:
     enum nodeEventType {
         // Expanded: bit 0
             EXPANDED = 1,
