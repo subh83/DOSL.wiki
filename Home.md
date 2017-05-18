@@ -2,15 +2,29 @@
 
 Welcome to the DOSL wiki! This page is under construction.
 
-<p align="center"><table border=0 width=100%>
- <tr>
-  <td><img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_10000.png" width="200"/></td>
-  <td><img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d_30000.png" width="200"/></td>
-  <td><img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/AStar8map2d__path.png" width="200"/></td>
- </tr>
- <tr>
-  <td align="center">10000 vertices expanded</td>
-  <td align="center">30000 vertices expanded</td>
-  <td align="center">Final path</td>
- </tr>
-</table></p>
+Quick Reference to the Members of the Two Main Class Templates Provided by DOSL:
+-------------------------------------------------------------------------------
+
+For ```AStar``` algorithm:
+
+```C++
+template <class nodeType, class costType=double>
+class AStarNode
+{
+public:
+    // ----------------------------------------------------------------------
+    // Functions to be overwritten by user node type
+    //      (need not be virtual since use is of only derived class members).
+    inline int getHashBin (void) { return (0); }
+    inline void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c) { }
+    inline CostType getHeuristics (void) { return ((CostType)0.0); }
+    inline bool bookmarkNode (void) { return (false); }
+    inline bool stopsearch (void) { return (false); }
+    // event handler
+    void Event (unsigned int e) { }
+    // printing
+    inline void print (std::string head="", std::string tail="") {  _dosl_printf(_GREEN "%s (%x) %s" GREEN_, head.c_str(), this, tail.c_str()); }
+    // Derived functions. Can also be directly overwritten.
+    inline CostType getHeapKey (double subopEps) { return (G + (CostType)(subopEps*getHeuristics())); }
+};
+```
