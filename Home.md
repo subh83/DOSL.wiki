@@ -4,4 +4,4 @@ Welcome to the DOSL wiki! This page is under construction.
 
 Contents:
 --------
-1. Quick Reference to the Members of the Two Main Class Templates Provided by DOSL
+1. [[Quick Reference to the Members of the Two Main Class Templates Provided by DOSL]]
