@@ -13,7 +13,7 @@ public:
     
     // -----------------------------------------------------
     // Functions to be overwritten by user node type
-    //      (need not be virtual since use is of only derived class members).
+    //      (need not be virtual since calls are only on derived class instances).
     inline int getHashBin (void) { return (0); }
     inline void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c) { }
     inline CostType getHeuristics (void) { return ((CostType)0.0); }
