@@ -22,9 +22,9 @@ class userDefinedNode : public AStar::Node <userDefinedNode,int>
    bool operator==(const userDefinedNode& n) const;
    ```
 
-* **(Recommended)** An efficient hash function for the node is desired, but not necessary:
+* **(Recommended)** `getHashBin` should compute an efficient hash function for the node:
    ```C++
-   int getHashBin (void); // optional, but highly recommended.
+   int getHashBin (void);
    ```
 
 ***
