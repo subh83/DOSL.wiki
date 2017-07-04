@@ -7,17 +7,16 @@ Exemplified using the `AStar` planner:
 #include <iostream>
 
 // DOSL headers:
-#define _DOSL_ALGORITHM AStar  // directs DOSL to load the header for 'AStar' planner only
 #include <dosl/dosl>
 
 // ==============================================================================
 /* The following class defines the type of a vertex of the graph.
-       Needs to be derived from DOSL-provided class template 'AStarNode<node_type,cost_type>' */
+       Needs to be derived from DOSL-provided class template 'AStar::Node<node_type,cost_type>' */
 
-class myNode : public AStarNode<myNode,double>
+class myNode : public AStar::Node<myNode,double>
 {
 public:
-    int x, y; // (x,y) coordinates defining a vertex.
+    int x, y; // (x,y) coordinates defining a point on plane.
     
     myNode () { }
     myNode (int xx, int yy) : x(xx), y(yy) { }
@@ -36,9 +35,9 @@ public:
 // ==============================================================================
 /* The following class contains the description of the graph (graph connectivity)
        and search problem description (start and stop criteria).
-       Needs to be derived from DOSL-provided class template 'AStarProblem<node_type,cost_type>' */
+       Needs to be derived from DOSL-provided class template 'AStar::Algorithm<node_type,cost_type>' */
 
-class searchProblem : public AStarProblem<myNode,double>
+class searchProblem : public AStar::Algorithm<myNode,double>
 {
 public:
     // user-defined problem parameters:
@@ -47,11 +46,11 @@ public:
     searchProblem () { goal_node = myNode(150,100); }
     
     // -----------------------------------------------------------
-    /* The following functions are use by the base class 'AStarProblem<myNode,double>' to determine 
+    /* The following functions are use by the base class 'AStar::Algorithm' to determine 
            graph structure and search parameters. */
     
-    /* Prototype for 'AStarProblem<>::getSuccessors':
-         template <class nodeType, class costType> class AStarProblem {
+    /* Prototype for 'AStar::Algorithm<>::getSuccessors':
+         template <class nodeType, class costType> class AStar::Algorithm {
              virtual void getSuccessors 
                  (NodeType& n, std::vector<NodeType>* const s, std::vector<CostType>* const s);
          }
@@ -73,8 +72,8 @@ public:
             }
     }
     
-    /* Prototype for 'AStarProblem<>::getStartNodes':
-        template <class nodeType, class costType> class AStarProblem 
+    /* Prototype for 'AStar::Algorithm<>::getStartNodes':
+        template <class nodeType, class costType> class AStar::Algorithm 
             { virtual std::vector<NodeType> getStartNodes (void); }
        Returns the list of vertices(s) to start the search with. */
     
@@ -87,12 +86,12 @@ public:
         return (startNodes);
     }
     
-    /* Prototype for 'AStarProblem<>::stopsearch':
-        template <class nodeType, class costType> class AStarProblem 
+    /* Prototype for 'AStar::Algorithm<>::stopsearch':
+        template <class nodeType, class costType> class AStar::Algorithm 
             { virtual bool stopsearch (NodeType& n); }
        Description: Determines whether to stop the search when 'n' is being expanded.
        Optional -- If not provided, search will terminate only when heap is empty 
-                   (all nodes in graph have been expanded). */
+                   (i.e., all nodes in graph have been expanded). */
     
     bool stopsearch (myNode &n) {
         return (n==goal_node);
@@ -104,11 +103,10 @@ public:
 int main(int argc, char *argv[])
 {
     searchProblem test_search_problem; // declare an instance of the search problem.
-    test_search_problem.AllNodesSet.set_hash_table_size (8192); // optional parameters.
     test_search_problem.search(); // execute search.
     
     // get path from start to goal vertex.
-    std::vector<myNode*> path = test_search_problem.getPointerPathToNode (test_search_problem.goal_node);
+    std::vector<myNode*> path = test_search_problem.reconstructPointerPath (test_search_problem.goal_node);
     
     // print path
     printf ("\nPath: \n[");
