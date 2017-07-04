@@ -45,6 +45,6 @@ class userSearchProblemClass : public AStar::Algorithm <userDefinedNode,int>
 **Functions that should be defined in the derived user-defined search class:**
 ```C++
 void userSearchProblemClass::getSuccessors (userDefinedNode &n, std::vector<userDefinedNode>* const s, std::vector<CostType>* const c);
-std::vector<userDefinedNode> getStartNodes (void);
+std::vector<userDefinedNode> userSearchProblemClass::getStartNodes (void);
 ```
 where, `CostType` is the second template parameter used with `AStar::Algorithm<>` or `AStar::Node<>`.
