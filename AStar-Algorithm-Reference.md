@@ -19,12 +19,12 @@ class userDefinedNode : public AStar::Node <userDefinedNode,int>
 
 * **(Required)** `operator==` give the recipe for comparing two instances of the user-defined node type:
    ```C++
-   bool userDefinedNode::operator==(const userDefinedNode& n) const;
+   bool operator==(const userDefinedNode& n) const;
    ```
 
 * **(Recommended)** An efficient hash function for the node is desired, but not necessary:
    ```C++
-   int userDefinedNode::getHashBin (void); // optional, but highly recommended.
+   int getHashBin (void); // optional, but highly recommended.
    ```
 
 ***
@@ -50,13 +50,13 @@ _[In the prototypes below, `CostType` is the second template parameter used with
 
 * **(Required)** `getSuccessors` should describe the local structure of the graph for a given node. It takes in a node, `n` and should generate the successors of that node (the vector pointer `s`) and the costs/lengths of edges connecting to those:
    ```C++
-   void userSearchProblemClass::getSuccessors (userDefinedNode &n, std::vector<userDefinedNode>* const s, std::vector<CostType>* const c);
+   void getSuccessors (userDefinedNode &n, std::vector<userDefinedNode>* const s, std::vector<CostType>* const c);
    ```
    In implementation of `getSuccessors`, assume that `*s` and `*c` are empty vectors.
 
 * **(Required)** `getStartNodes` should return a vector of nodes with which the algorithm should start the search:
    ```C++
-   std::vector<userDefinedNode> userSearchProblemClass::getStartNodes (void);
+   std::vector<userDefinedNode> getStartNodes (void);
    ```
 
 * **(Optional)** `stopSearch` should return true when it is intended to stop the search. The input `n` is the node being expanded by the algorithm:
