@@ -1,5 +1,4 @@
-# Class `AStar::Node`
-
+## Class `AStar::Node`
 Template Declared by DOSL:
 ```C++
 template <class nodeType, class costType=double>  class AStar::Node;
@@ -11,11 +10,11 @@ template <class nodeType, class costType=double>  class AStar::Node;
 ```C++
 class userDefinedNode : public AStar::template Node <userDefinedNode,int> { /* (user code) */ }
 ```
-## Functions to be Overwritten
 
+### Functions to be Overwritten
 `AStar::Node<>` contains declaration of member functions that can or should be overwritten by the user-defined node type:
 
-### Functions that Should be Defined in user-defined node type:
+**Functions that Should be Defined in user-defined node type:**
 ```C++
 bool userDefinedNode::operator==(const userDefinedNode& n) const;
 ```
