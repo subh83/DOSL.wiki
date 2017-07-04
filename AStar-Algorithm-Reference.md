@@ -17,5 +17,13 @@ class userDefinedNode : public AStar::template Node <userDefinedNode,int> { /* (
 **Functions that Should be Defined in user-defined node type:**
 ```C++
 bool userDefinedNode::operator==(const userDefinedNode& n) const;
+int userDefinedNode::getHashBin (void); // optional, but highly recommended.
+```
+
+=====
+## Class `AStar::Algorithm`
+Template Declared by DOSL:
+```C++
+template <class nodeType, class costType=double>  class AStar::Algorithm;
 ```
 
