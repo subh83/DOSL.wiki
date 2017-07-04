@@ -1,3 +1,5 @@
+***
+
 ## Class `AStar::Node`
 Template Declared by DOSL:
 ```C++
@@ -8,7 +10,7 @@ template <class nodeType, class costType=double>  class AStar::Node;
 
 *Example:*
 ```C++
-class userDefinedNode : public AStar::template Node <userDefinedNode,int> { /* (user code) */ }
+class userDefinedNode : public AStar::Node <userDefinedNode,int> { /* (user code) */ }
 ```
 
 ### Functions to be Overwritten
@@ -20,10 +22,18 @@ bool userDefinedNode::operator==(const userDefinedNode& n) const;
 int userDefinedNode::getHashBin (void); // optional, but highly recommended.
 ```
 
-=====
+***
+
 ## Class `AStar::Algorithm`
 Template Declared by DOSL:
 ```C++
 template <class nodeType, class costType=double>  class AStar::Algorithm;
+```
+
+**Use:** Derive user-defined search class from `AStar::Algorithm<>`..
+
+*Example:*
+```C++
+class userSearchProblemClass : public AStar::Algorithm <userDefinedNode,int> { /* (user code) */ }
 ```
 
