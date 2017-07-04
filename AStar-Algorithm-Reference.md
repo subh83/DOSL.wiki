@@ -67,7 +67,7 @@ _[In the prototypes below, `CostType` is the second template parameter used with
 
 * **(Optional)** `getHeuristics` returns the heuristics or `getHeapKey` returns the heap (open list) key:
    ```C++
-   CostType getHeuristics (userDefinedNode& n)
-   CostType getHeapKey (userDefinedNode& n)
+   CostType getHeuristics (userDefinedNode& n);
+   CostType getHeapKey (userDefinedNode& n);
    ```
    If neither is not defined, a zero heuristics will be used.
