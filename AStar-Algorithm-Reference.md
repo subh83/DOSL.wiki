@@ -63,4 +63,4 @@ _[In the prototypes below, `CostType` is the second template parameter used with
    ```C++
    bool stopSearch (userDefinedNode &n);
    ```
-   If not defined, the search will continue until the heap (open list) is empty.
+   If `stopSearch` is not defined, the search will continue until the heap (open list) is empty.
