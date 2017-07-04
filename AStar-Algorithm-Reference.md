@@ -58,3 +58,9 @@ _[In the prototypes below, `CostType` is the second template parameter used with
    ```C++
    std::vector<userDefinedNode> userSearchProblemClass::getStartNodes (void);
    ```
+
+* **(Optional)** `stopSearch` should return true when it is intended to stop the search. The input `n` is the node being expanded by the algorithm:
+   ```C++
+   bool stopSearch (userDefinedNode &n);
+   ```
+   If not defined, the search will continue until the heap (open list) is empty.
