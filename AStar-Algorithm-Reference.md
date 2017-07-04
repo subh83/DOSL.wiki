@@ -10,13 +10,14 @@ template <class nodeType, class costType=double>  class AStar::Node;
 
 *Example:*
 ```C++
-class userDefinedNode : public AStar::Node <userDefinedNode,int> { /* (user code) */ }
+class userDefinedNode : public AStar::Node <userDefinedNode,int>
+{ /* (user code) */ }
 ```
 
 ### Functions to be Overwritten
-`AStar::Node<>` contains declaration of member functions that can or should be overwritten by the user-defined node type:
+`AStar::Node<>` contains declaration of member functions that can or should be overwritten by the derived user-defined node type:
 
-**Functions that Should be Defined in user-defined node type:**
+**Functions that should be defined in the derived user-defined node type:**
 ```C++
 bool userDefinedNode::operator==(const userDefinedNode& n) const;
 int userDefinedNode::getHashBin (void); // optional, but highly recommended.
@@ -34,6 +35,16 @@ template <class nodeType, class costType=double>  class AStar::Algorithm;
 
 *Example:*
 ```C++
-class userSearchProblemClass : public AStar::Algorithm <userDefinedNode,int> { /* (user code) */ }
+class userSearchProblemClass : public AStar::Algorithm <userDefinedNode,int>
+{ /* (user code) */ }
 ```
 
+### Functions to be Overwritten
+`AStar::Algorithm<>` contains declaration of member functions that can or should be overwritten by the derived user-defined class:
+
+**Functions that should be defined in the derived user-defined search class:**
+```C++
+void userSearchProblemClass::getSuccessors (userDefinedNode &n, std::vector<userDefinedNode>* const s, std::vector<CostType>* const c);
+std::vector<userDefinedNode> getStartNodes (void);
+```
+where, `CostType` is the second template parameter used with `AStar::Algorithm<>` or `AStar::Node<>`.
