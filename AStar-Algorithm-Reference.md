@@ -52,7 +52,7 @@ _[In the prototypes below, `CostType` is the second template parameter used with
 ```C++
   void userSearchProblemClass::getSuccessors (userDefinedNode &n, std::vector<userDefinedNode>* const s, std::vector<CostType>* const c);
 ```
-..In implementation of `getSuccessors`, assume that `*s` and `*c` are empty vectors.
+    In implementation of `getSuccessors`, assume that `*s` and `*c` are empty vectors.
 
 * **(Required)** `getStartNodes` should return a vector of nodes with which the algorithm should start the search:
 ```C++
