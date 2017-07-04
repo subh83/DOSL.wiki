@@ -14,7 +14,7 @@ class userDefinedNode : public AStar::Node <userDefinedNode,int>
 { /* (user code) */ }
 ```
 
-### Functions to be Overwritten in User-defined Derived Node Type
+### Member Functions to be Overwritten in User-defined Derived Node Type
 `AStar::Node<>` contains declaration of member functions that can or should be overwritten by the derived user-defined node type. These functions are used by DOSL.
 
 * **(Required)** `operator==` give the recipe for comparing two instances of the user-defined node type:
@@ -43,7 +43,7 @@ class userSearchProblemClass : public AStar::Algorithm <userDefinedNode,int>
 { /* (user code) */ }
 ```
 
-### Functions to be Overwritten in User-defined Derived Search Class
+### Member Functions to be Overwritten in User-defined Derived Search Class
 `AStar::Algorithm<>` contains declaration of (virtual) member functions that can or should be overwritten by the derived user-defined search class. These functions are used by DOSL.
 
 _[In the prototypes below, `CostType` is the second template parameter used with `AStar::Algorithm<>` or `AStar::Node<>`.]_
