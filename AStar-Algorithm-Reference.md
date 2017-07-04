@@ -17,7 +17,7 @@ class userDefinedNode : public AStar::Node <userDefinedNode,int>
 ### Member Functions to be Overwritten in User-defined Derived Node Type
 `AStar::Node<>` contains declaration of member functions that can or should be overwritten by the derived user-defined node type. These functions are used by DOSL.
 
-* **(Required)** `operator==` give the recipe for comparing two instances of the user-defined node type:
+* **(Required)** `operator==` gives the recipe for comparing two instances of the user-defined node type:
    ```C++
    bool operator==(const userDefinedNode& n) const;
    ```
