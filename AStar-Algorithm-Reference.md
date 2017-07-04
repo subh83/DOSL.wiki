@@ -17,8 +17,6 @@ class userDefinedNode : public AStar::Node <userDefinedNode,int>
 ### Functions to be Overwritten
 `AStar::Node<>` contains declaration of member functions that can or should be overwritten by the derived user-defined node type. These functions are used by DOSL.
 
-**Functions that should be defined in the derived user-defined node type:**
-
 * `operator==` give the recipe for comparing two instances of the user-defined node type:
 ```C++
 bool userDefinedNode::operator==(const userDefinedNode& n) const;
@@ -48,9 +46,7 @@ class userSearchProblemClass : public AStar::Algorithm <userDefinedNode,int>
 ### Functions to be Overwritten
 `AStar::Algorithm<>` contains declaration of member functions that can or should be overwritten by the derived user-defined class. These functions are used by DOSL.
 
-**Functions that should be defined in the derived user-defined search class:**
-
-In the prototypes below, `CostType` is the second template parameter used with `AStar::Algorithm<>` or `AStar::Node<>`.
+_[In the prototypes below, `CostType` is the second template parameter used with `AStar::Algorithm<>` or `AStar::Node<>`.]_
 
 * `getSuccessors` should describe the structure of the graph. It takes in a node, `n` and generates the successors of that node (the vector pointer `s`) and the costs/lengths of edges connecting to those:
 ```C++
