@@ -8,12 +8,34 @@ In order to use DOSL, a user needs to define two classes: _i._ A class describin
 ```C++
 class userNodeClass : public AStar::Node <userNodeClass, int>
 { /* (user code) */ }
+
 class userSearchProblemClass : public AStar::Algorithm <userNodeClass, int>
 { /* (user code) */ }
 ```
 In either of the templates, `AStar::Node<>` or `AStar::Algorithm<>`, the first template parameter is the user-defined node class, while the second parameter is the type of the cost (usually a number type like integer of a floating-point type).
 
 Note how in the declaration of the declaration of the user-defined node class the first template parameter is the name of the class itself which is being declared. This syntax is known as a [Curiously Recurring Template Pattern (CRTP)](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern), and although it looks strange, it is a valid C++ semantic.
+
+Inside the user-defined node class and the user-defined search problem class, the user needs to define some specific functions that give DOSL information about the problem such as structure of the graph, cost of edges, etc. Below we list the members of each of these classes that should or can be defined inside each of these user-defined classes, along with brief explanation for each:
+
+### Member Functions to e Defined in User-defined Derived Node Class
+
+```C++
+// Required (the user-defined node class should define the following):
+bool operator==(const userDefinedNode& n) const;
+
+// Recommended (superseded by homonymous members of user-defined search problem class, if defined):
+int getHashBin (void);
+void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c);
+CostType getHeuristics (void);
+CostType getHeapKey (double subopEps);
+bool stopSearch (void);
+
+// Optional (superseded by homonymous members of user-defined search problem class, if defined):
+bool bookmarkNode (void);
+nodeEvent (unsigned int e);
+void print (std::string head, std::string tail);
+```
 
 
 
