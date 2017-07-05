@@ -1,10 +1,16 @@
 ***
-
-## Class `AStar::Node`
-Template Declared by DOSL:
+For the `ASar` search algorithm, DOSL provides two class templates: `AStar::Node<>` and `AStar::Algorithm<>`. The declarations are as follows:
+   ```C++
+   template <class nodeType, class costType=double>  class AStar::Node;
+   template <class nodeType, class costType=double>  class AStar::Algorithm;
+   ```
+In order to use DOSL, a user needs to define two classes: _i._ A class describing a node type, and, _ii._ a class describing the complete search problem. A user-defined node type should derive from the `AStar::Node<>` template, while the user-defined search problem class should derive from the `AStar::Algorithm<>` template. For example,
 ```C++
-template <class nodeType, class costType=double>  class AStar::Node;
+class userDefinedNode : public AStar::Node <userDefinedNode,int>
+{ /* (user code) */ }
 ```
+
+***
 
 **Use:** Derive user-defined node type from `AStar::Node<>` using [CRTP](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern) template parameters.
 
@@ -26,6 +32,22 @@ class userDefinedNode : public AStar::Node <userDefinedNode,int>
    ```C++
    int getHashBin (void);
    ```
+// Required:
+bool operator==(const userDefinedNode& n) const;
+
+// Recommended (superseded by members of AStar::Algorithm<>, if defined in ):
+int getHashBin (void);
+
+void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c);
+
+CostType getHeuristics (void);
+
+bool stopSearch (void);
+
+Event (unsigned int e);
+
+CostType getHeapKey (double subopEps);
+
 
 ***
 
