@@ -1,5 +1,5 @@
 ***
-For the `ASar` search algorithm, DOSL provides two class templates: `AStar::Node<>` and `AStar::Algorithm<>`. The declarations are as follows:
+For the `AStar` search algorithm, DOSL provides two class templates: `AStar::Node<>` and `AStar::Algorithm<>`. The declarations are as follows:
 ```C++
 template <class nodeType, class costType=double>  class AStar::Node;
 template <class nodeType, class costType=double>  class AStar::Algorithm;
@@ -24,14 +24,16 @@ Inside the user-defined node class and the user-defined search problem class, th
 // Required (the user-defined node class should define the following):
 bool operator==(const userDefinedNode& n) const;
 
-// Recommended (superseded by homonymous members of user-defined search problem class, if defined):
+// Recommended (superseded by homonymous members of user-defined search
+                problem class, if defined):
 int getHashBin (void);
 void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c);
 CostType getHeuristics (void);
 CostType getHeapKey (double subopEps);
 bool stopSearch (void);
 
-// Optional (superseded by homonymous members of user-defined search problem class, if defined):
+// Optional (superseded by homonymous members of user-defined search
+             problem class, if defined):
 bool bookmarkNode (void);
 nodeEvent (unsigned int e);
 void print (std::string head, std::string tail);
