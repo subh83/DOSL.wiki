@@ -21,16 +21,16 @@ Inside the user-defined node class and the user-defined search problem class, th
 ### Member Functions to be Defined in User-defined Derived Node Class
 
 ```C++
-// Required (the user-defined node class should define the following):
+/* Required (the user-defined node class should define the following): */
 bool operator==(const userDefinedNode& n) const;
 
-// Optional if defined in user-defined search problem class (superseded 
-//     by homonymous members of user-defined search problem class, if defined):
-int getHashBin (void); // recommended here than in user-defined search problem class
+/* Optional if defined in user-defined search problem class (superseded 
+   by homonymous members of user-defined search problem class, if defined): */
+int getHashBin (void); // <- recommended here than in the search problem class
 void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c);
 
-// Optional (superseded by homonymous members of user-defined search
-//     problem class, if defined):
+/* Optional (superseded by homonymous members of user-defined search
+   problem class, if defined): */
 CostType getHeuristics (void);
 CostType getHeapKey (double subopEps);
 bool stopSearch (void);
@@ -42,10 +42,10 @@ void print (std::string head, std::string tail);
 ### Member Functions to be Defined in User-defined Derived Node Class
 
 ```C++
-// Required, if not defined as a member of the user-defined node class:
+/* Required, if not defined as a member of the user-defined node class: */
 void getSuccessors (NodeType &n, std::vector<NodeType>* const s, std::vector<CostType>* const c);
 
-// Highly recommended, if not defined as a member of the user-defined node class:
+/* Highly recommended, if not defined as a member of the user-defined node class: */
 int getHashBin (NodeType &n);
 ```
 
