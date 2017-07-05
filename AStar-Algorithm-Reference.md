@@ -22,12 +22,12 @@ Inside the user-defined node class and the user-defined search problem class, th
 
 ```C++
 /* Required (the user-defined node class should define the following): */
-bool operator==(const userDefinedNode& n) const;
+bool operator==(const userNodeClass& n) const;
 
 /* Optional if defined in user-defined search problem class (superseded 
    by homonymous members of user-defined search problem class, if defined): */
 int getHashBin (void); // <- recommended here than in the search problem class
-void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c);
+void getSuccessors (std::vector<userNodeClass>* s, std::vector<CostType>* c);
 
 /* Optional (superseded by homonymous members of user-defined search
    problem class, if defined): */
@@ -43,26 +43,31 @@ void print (std::string head, std::string tail);
 
 ```C++
 /* Required: */
-std::vector<NodeType> getStartNodes (void);
+std::vector<userNodeClass> getStartNodes (void);
 
 /* All the following members, if defined, supersedes any homonymous 
    members in the user-defined node class. */
 
 /* Required, if not defined as a member of the user-defined node class: */
-void getSuccessors (NodeType &n, std::vector<NodeType>* const s, std::vector<CostType>* const c);
+void getSuccessors (userNodeClass &n, std::vector<userNodeClass>* const s, std::vector<CostType>* const c);
 
 /* Highly recommended, if not defined as a member of the user-defined node class: */
-int getHashBin (NodeType &n);
+int getHashBin (userNodeClass &n);
 
 /* Optional: */
-CostType getHeuristics (NodeType& n);
-CostType getHeapKey (NodeType& n);
-bool stopSearch (NodeType &n);
-bool bookmarkNode (NodeType &n);
-void nodeEvent (NodeType &n, unsigned int e);
-void print (NodeType &n, std::string head);
+CostType getHeuristics (userNodeClass& n);
+CostType getHeapKey (userNodeClass& n);
+bool stopSearch (userNodeClass &n);
+bool bookmarkNode (userNodeClass &n);
+void nodeEvent (userNodeClass &n, unsigned int e);
+void print (userNodeClass &n, std::string head);
 ```
 
+**Brief description of each of the member functions:**
+* `userNodeClass::operator==` gives the recipe for comparing two instances of the user-defined node type. It should return true if and only if two nodes in the graph are considered to be the same.
+* `getSuccessors` should describe the local structure of the graph for a given node. For a node it should generate its successors (the vector pointer `s`) and the costs/lengths of edges connecting to those. In implementation of `getSuccessors`, assume that `*s` and `*c` are defined and are empty vectors.
+* `getHashBin` should compute an efficient hash function for the node. If not provided, all nodes will be put into a single hash bin.
+* 
 
 ***
 
