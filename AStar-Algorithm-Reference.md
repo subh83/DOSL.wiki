@@ -45,8 +45,8 @@ void print (std::string head, std::string tail);
 /* Required: */
 std::vector<NodeType> getStartNodes (void);
 
-/* All the following members, if defined, supersedes any homonymous members in the user-defined
-   node class. */
+/* All the following members, if defined, supersedes any homonymous 
+   members in the user-defined node class. */
 
 /* Required, if not defined as a member of the user-defined node class: */
 void getSuccessors (NodeType &n, std::vector<NodeType>* const s, std::vector<CostType>* const c);
