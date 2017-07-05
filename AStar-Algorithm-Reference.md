@@ -1,14 +1,21 @@
 ***
 For the `ASar` search algorithm, DOSL provides two class templates: `AStar::Node<>` and `AStar::Algorithm<>`. The declarations are as follows:
-   ```C++
-   template <class nodeType, class costType=double>  class AStar::Node;
-   template <class nodeType, class costType=double>  class AStar::Algorithm;
-   ```
-In order to use DOSL, a user needs to define two classes: _i._ A class describing a node type, and, _ii._ a class describing the complete search problem. A user-defined node type should derive from the `AStar::Node<>` template, while the user-defined search problem class should derive from the `AStar::Algorithm<>` template. For example,
 ```C++
-class userDefinedNode : public AStar::Node <userDefinedNode,int>
+template <class nodeType, class costType=double>  class AStar::Node;
+template <class nodeType, class costType=double>  class AStar::Algorithm;
+```
+In order to use DOSL, a user needs to define two classes: _i._ A class describing a node (vertex) type, and, _ii._ a class describing the complete search problem. A user-defined node type should derive from the `AStar::Node<>` template, while the user-defined search problem class should derive from the `AStar::Algorithm<>` template. For example,
+```C++
+class userNodeClass : public AStar::Node <userNodeClass, int>
+{ /* (user code) */ }
+class userSearchProblemClass : public AStar::Algorithm <userNodeClass, int>
 { /* (user code) */ }
 ```
+In either of the templates, `AStar::Node<>` or `AStar::Algorithm<>`, the first template parameter is the user-defined node class, while the second parameter is the type of the cost (usually a number type like integer of a floating-point type).
+
+Note how in the declaration of the declaration of the user-defined node class the first template parameter is the name of the class itself which is being declared. This syntax is known as a [Curiously Recurring Template Pattern (CRTP)](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern), and although it looks strange, it is a valid C++ semantic.
+
+
 
 ***
 
