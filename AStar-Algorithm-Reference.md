@@ -25,7 +25,7 @@ Inside the user-defined node class and the user-defined search problem class, th
 bool operator==(const userDefinedNode& n) const;
 
 // Recommended (superseded by homonymous members of user-defined search
-                problem class, if defined):
+//              problem class, if defined):
 int getHashBin (void);
 void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c);
 CostType getHeuristics (void);
@@ -33,7 +33,7 @@ CostType getHeapKey (double subopEps);
 bool stopSearch (void);
 
 // Optional (superseded by homonymous members of user-defined search
-             problem class, if defined):
+//           problem class, if defined):
 bool bookmarkNode (void);
 nodeEvent (unsigned int e);
 void print (std::string head, std::string tail);
