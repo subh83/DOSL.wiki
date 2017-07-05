@@ -35,18 +35,32 @@ CostType getHeuristics (void);
 CostType getHeapKey (double subopEps);
 bool stopSearch (void);
 bool bookmarkNode (void);
-nodeEvent (unsigned int e);
+void nodeEvent (unsigned int e);
 void print (std::string head, std::string tail);
 ```
 
-### Member Functions to be Defined in User-defined Derived Node Class
+### Member Functions to be Defined in User-defined Derived Search Problem Class
 
 ```C++
+/* Required: */
+std::vector<NodeType> getStartNodes (void);
+
+/* All the following members, if defined, supersedes any homonymous members in the user-defined
+   node class. */
+
 /* Required, if not defined as a member of the user-defined node class: */
 void getSuccessors (NodeType &n, std::vector<NodeType>* const s, std::vector<CostType>* const c);
 
 /* Highly recommended, if not defined as a member of the user-defined node class: */
 int getHashBin (NodeType &n);
+
+/* Optional: */
+CostType getHeuristics (NodeType& n);
+CostType getHeapKey (NodeType& n);
+bool stopSearch (NodeType &n);
+bool bookmarkNode (NodeType &n);
+void nodeEvent (NodeType &n, unsigned int e);
+void print (NodeType &n, std::string head);
 ```
 
 
