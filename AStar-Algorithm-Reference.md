@@ -18,27 +18,36 @@ Note how in the declaration of the declaration of the user-defined node class th
 
 Inside the user-defined node class and the user-defined search problem class, the user needs to define some specific functions that give DOSL information about the problem such as structure of the graph, cost of edges, etc. Below we list the members of each of these classes that should or can be defined inside each of these user-defined classes, along with brief explanation for each:
 
-### Member Functions to e Defined in User-defined Derived Node Class
+### Member Functions to be Defined in User-defined Derived Node Class
 
 ```C++
 // Required (the user-defined node class should define the following):
 bool operator==(const userDefinedNode& n) const;
 
-// Recommended (superseded by homonymous members of user-defined search
-//              problem class, if defined):
-int getHashBin (void);
+// Optional if defined in user-defined search problem class (superseded 
+//     by homonymous members of user-defined search problem class, if defined):
+int getHashBin (void); // recommended here than in user-defined search problem class
 void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c);
+
+// Optional (superseded by homonymous members of user-defined search
+//     problem class, if defined):
 CostType getHeuristics (void);
 CostType getHeapKey (double subopEps);
 bool stopSearch (void);
-
-// Optional (superseded by homonymous members of user-defined search
-//           problem class, if defined):
 bool bookmarkNode (void);
 nodeEvent (unsigned int e);
 void print (std::string head, std::string tail);
 ```
 
+### Member Functions to be Defined in User-defined Derived Node Class
+
+```C++
+// Required, if not defined as a member of the user-defined node class:
+void getSuccessors (NodeType &n, std::vector<NodeType>* const s, std::vector<CostType>* const c);
+
+// Highly recommended, if not defined as a member of the user-defined node class:
+int getHashBin (NodeType &n);
+```
 
 
 ***
