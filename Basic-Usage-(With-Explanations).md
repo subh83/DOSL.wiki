@@ -1,4 +1,11 @@
-Exemplified using the `AStar` planner:
+DOSL uses graphs as the most basic form of discrete representation. In order to describe a graph to DOSL, the user needs to define two classes:
+
+1. A class defining the type of node/vertex in the graph. This class needs to be derived from DOSL's `[AlgName]::Node` class (where`[AlgName]` is the name of the algorithm being used). The user must overload `operator==` for this class so that DOSL knows how to tell whether two nodes are the same or different.
+
+2. A class defining the other aspects of the graph structure and the search problem. This class needs to be derived from DOSL's `[AlgName]::Algorithm` class. Typical members of this class (virtual members of `[AlgName]::Algorithm`) that the user needs to define are `getSuccessors`, `getStartNodes` and `stopSearch`.
+
+
+Below is a bare-bones example, with explanations in comments, illustrating the use of DOSL with the AStar algorithm:
 
 ```C++
 // standard headers
@@ -50,10 +57,8 @@ public:
            graph structure and search parameters. */
     
     /* Prototype for 'AStar::Algorithm<>::getSuccessors':
-         template <class nodeType, class costType> class AStar::Algorithm {
-             virtual void getSuccessors 
-                 (NodeType& n, std::vector<NodeType>* const s, std::vector<CostType>* const s);
-         }
+           virtual void getSuccessors 
+               (NodeType& n, std::vector<NodeType>* const s, std::vector<CostType>* const s);
        Description: Takes in a vertex, n, and returns its neighbors/successors, s, 
                     and the costs/distances of the edges, c. This defines graph connectivity. */
     
@@ -73,8 +78,7 @@ public:
     }
     
     /* Prototype for 'AStar::Algorithm<>::getStartNodes':
-        template <class nodeType, class costType> class AStar::Algorithm 
-            { virtual std::vector<NodeType> getStartNodes (void); }
+           virtual std::vector<NodeType> getStartNodes (void);
        Returns the list of vertices(s) to start the search with. */
     
     std::vector<myNode> getStartNodes (void) {
@@ -86,14 +90,13 @@ public:
         return (startNodes);
     }
     
-    /* Prototype for 'AStar::Algorithm<>::stopsearch':
-        template <class nodeType, class costType> class AStar::Algorithm 
-            { virtual bool stopsearch (NodeType& n); }
+    /* Prototype for 'AStar::Algorithm<>::stopSearch':
+           virtual bool stopSearch (NodeType& n);
        Description: Determines whether to stop the search when 'n' is being expanded.
        Optional -- If not provided, search will terminate only when heap is empty 
                    (i.e., all nodes in graph have been expanded). */
     
-    bool stopsearch (myNode &n) {
+    bool stopSearch (myNode &n) {
         return (n==goal_node);
     }
 };
