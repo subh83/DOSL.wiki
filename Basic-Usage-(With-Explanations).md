@@ -44,7 +44,7 @@ public:
        and search problem description (start and stop criteria).
        Needs to be derived from DOSL-provided class template 'AStar::Algorithm<node_type,cost_type>' */
 
-class searchProblem : public AStar::Algorithm<myNode,double>
+class searchProblem : public AStar::Algorithm<searchProblem,myNode,double>
 {
 public:
     // user-defined problem parameters:
@@ -57,7 +57,7 @@ public:
            graph structure and search parameters. */
     
     /* Prototype for 'AStar::Algorithm<>::getSuccessors':
-           virtual void getSuccessors 
+           void getSuccessors 
                (NodeType& n, std::vector<NodeType>* const s, std::vector<CostType>* const s);
        Description: Takes in a vertex, n, and returns its neighbors/successors, s, 
                     and the costs/distances of the edges, c. This defines graph connectivity. */
@@ -78,8 +78,8 @@ public:
     }
     
     /* Prototype for 'AStar::Algorithm<>::getStartNodes':
-           virtual std::vector<NodeType> getStartNodes (void);
-       Returns the list of vertices(s) to start the search with. */
+           std::vector<NodeType> getStartNodes (void);
+       Description: Should return the list of vertices(s) to start the search with. */
     
     std::vector<myNode> getStartNodes (void) {
         std::vector<myNode> startNodes;
@@ -91,10 +91,9 @@ public:
     }
     
     /* Prototype for 'AStar::Algorithm<>::stopSearch':
-           virtual bool stopSearch (NodeType& n);
+           bool stopSearch (NodeType& n);
        Description: Determines whether to stop the search when 'n' is being expanded.
-       Optional -- If not provided, search will terminate only when heap is empty 
-                   (i.e., all nodes in graph have been expanded). */
+       Optional -- If not provided, search will terminate only when heap is empty. */
     
     bool stopSearch (myNode &n) {
         return (n==goal_node);
@@ -109,7 +108,7 @@ int main(int argc, char *argv[])
     test_search_problem.search(); // execute search.
     
     // get path from start to goal vertex.
-    std::vector<myNode*> path = test_search_problem.reconstructPointerPath (test_search_problem.goal_node);
+    std::vector<myNode*> path = test_search_problem.reconstruct_pointer_path (test_search_problem.goal_node);
     
     // print path
     printf ("\nPath: \n[");
