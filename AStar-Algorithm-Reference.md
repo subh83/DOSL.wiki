@@ -109,7 +109,7 @@ Template Declared by DOSL:
 template <class nodeType, class costType=double>  class AStar::Algorithm;
 ```
 
-**Use:** Derive user-defined search class from `AStar::Algorithm<>`..
+**Use:** Derive user-defined search class from `AStar::Algorithm<>` using [CRTP](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern) template parameters.
 
 *Example:*
 ```C++
