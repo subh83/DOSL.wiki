@@ -6,5 +6,5 @@ Contents:
 --------
 1. [[Basic Usage (With Explanations)]]
 2. AStar algorithm:
-    2. [[Quick Reference to the Members of the AStar class]]
-    3. [[AStar Algorithm Reference (Detailed Explanation)]]
+    1. [[Quick Reference to the Members of the AStar class]]
+    2. [[AStar Algorithm Reference (Detailed Explanation)]]
