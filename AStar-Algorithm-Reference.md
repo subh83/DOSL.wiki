@@ -91,22 +91,15 @@ class userDefinedNode : public AStar::Node <userDefinedNode,int>
    ```C++
    int getHashBin (void);
    ```
-// Required:
-bool operator==(const userDefinedNode& n) const;
 
-// Recommended (superseded by members of AStar::Algorithm<>, if defined in ):
-int getHashBin (void);
-
-void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c);
-
-CostType getHeuristics (void);
-
-bool stopSearch (void);
-
-Event (unsigned int e);
-
-CostType getHeapKey (double subopEps);
-
+* **(Optional)** The following are optional, an can instead be defined in the class derived from `AStar::Algorithm`:
+```C++
+    void getSuccessors (std::vector<nodeType>* s, std::vector<CostType>* c);
+    CostType getHeuristics (void);
+    bool stopSearch (void);
+    nodeEvent (unsigned int e);
+    CostType getHeapKey (double subopEps);
+```
 
 ***
 
@@ -120,7 +113,7 @@ template <class nodeType, class costType=double>  class AStar::Algorithm;
 
 *Example:*
 ```C++
-class userSearchProblemClass : public AStar::Algorithm <userDefinedNode,int>
+class userSearchProblemClass : public AStar::Algorithm <userSearchProblemClass,userDefinedNode,int>
 { /* (user code) */ }
 ```
 
