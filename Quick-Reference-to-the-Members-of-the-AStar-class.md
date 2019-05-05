@@ -1,8 +1,6 @@
 
 ### Full reference to the `AStar` class
 
-The primary member functions in `AStar::Algorithm` class (and their default definition) that can be over-written by the user-derived search problem class:
-
 ```C++
 class AStar {
 public:
@@ -74,7 +72,8 @@ public:
         inline CostType HeapKey() { return (f_score); }
         
         // ----------------------------------------------------------------------
-        // Functions to be overwritten by user node type
+        // Functions to be overwritten by user node type.
+        // If functions in Algorithm class are overwritten, these will be ignored.
         inline int getHashBin (void) { return (0); }
         bool operator==(const NodeType& n)
             { _dosl_default_fun_warn("'AStar::Node::operator==' OR 'AStar::Algorithm::equalTo'"); }
@@ -162,27 +161,7 @@ public:
         // =====================================================
         // ---------------------------
         // Constructors and initiators
-        Algorithm (AlgDerived* shared_instance_p = NULL) : _this (static_cast<AlgDerived*>(this))
-        {
-            // Copy pointers to containers
-            if (shared_instance_p)
-                all_nodes_set_p = shared_instance_p->all_nodes_set_p;
-            else {
-                node_hasher_instance = NodeHasherFunc (_this);
-                node_equal_to_instance = NodeEqualToFunc (_this);
-                all_nodes_set_p = std::shared_ptr<NodesSetType>(new NodesSetType(4096, node_hasher_instance, node_equal_to_instance) );
-            }
-            
-            if (shared_instance_p)
-                node_heap_p = shared_instance_p->node_heap_p;
-            else {
-                node_key_less_than_instance = NodeKeyLessThanFunc (_this);
-                node_heap_p = std::shared_ptr<NodeHeapType>(new NodeHeapType(node_key_less_than_instance) );
-            }
-            
-            subopt_eps = 1.0;
-            progress_show_interval = 10000;
-        }
+        Algorithm (AlgDerived* shared_instance_p = NULL);
         
         // ---------------------------
         // Main search functions
@@ -200,8 +179,8 @@ public:
         
         // =====================================================
         // -----------------------------------------------------
-        // functions to be overwritten by user problem instance. Should be called with "_this->"
-        // Also in node class
+        // Functions to be overwritten by user problem instance. Should be called with "_this->"
+        // The following defaults use the members of the node class.
         unsigned int getHashBin (NodeType &n) { return (n.getHashBin()); }
         bool equalTo (NodeType &n1, NodeType &n2) { return (n1==n2); }
         void getSuccessors (NodeType &n, std::vector<NodeType>* const s, std::vector<CostType>* const c) 
