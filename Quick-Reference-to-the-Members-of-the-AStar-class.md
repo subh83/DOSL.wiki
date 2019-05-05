@@ -1,98 +1,9 @@
 
 ### Full reference to the `AStar` class
 
+The `AStar::Algorithm` class:
+
 ```C++
-class AStar {
-public:
-    declare_alg_name("AStar"); // macro from '_planner_bits'
-
-    class LineageDataType
-    {
-    public:
-        bool defined;
-        int id, generation;
-        
-        LineageDataType () : defined(false) { }
-        LineageDataType (int i, int g=0) : defined(true), id(i), generation(g) { }
-        
-        bool is_set (void) { return (defined); }
-        LineageDataType next_generation(void) { LineageDataType ret(*this); ++(ret.generation); return (ret); }
-    };
-
-    
-    enum DataClearingMode {
-        // for nodes:
-        CLEAR_NODE_SUCCESSORS = 1, // bit 0
-        CLEAR_NODE_LINEAGE = 2, // bit 1
-        CLEAR_NODE_DATA = 3,
-        // search data
-        CLEAR_NODES_HEAP = 4, // bit 2
-        CLEAR_NODES_HASHTABLE = 8 // bit 3
-    };
-    
-    // To be derived by user node type
-    template <class NodeType, class _CostType=double> // CRTP
-    class Node : public BinaryHeapElement
-    {
-    public:
-        typedef _CostType  CostType;
-        
-        // Utility for looking up algorithm name:
-        declare_alg_name("AStar"); // macro from '_planner_bits'
-        
-        // For keeping track of hash insertion (new node creation)
-        bool post_hash_insert_initiated;
-        
-        // Node specific variables
-        CostType f_score, g_score;
-        bool expanded; // Whether in closed list or not
-        LineageDataType lineage_data; // stores which start node the node came from
-        
-        // successors
-        _DOSL_SMALL_MAP<NodeType*,CostType> successors;
-        bool successors_created;
-        
-        // for reconstruction
-        NodeType* came_from;
-        
-        // -------------------------------------
-        // constructors
-        Node() : post_hash_insert_initiated(false),
-                      expanded(false), successors_created(false), came_from(NULL), lineage_data(LineageDataType()) { }
-        
-        void clear_search_data (unsigned int mode = CLEAR_NODE_SUCCESSORS) {
-                    // to be used in getSuccessors. TODO: do this in copy constructor and operator== instead
-            post_hash_insert_initiated = false; expanded = false; came_from = NULL;
-            heap_pos = -1; g_score = (CostType)0.0; f_score = (CostType)0.0;
-            if (mode & CLEAR_NODE_SUCCESSORS) { successors.clear(); successors_created = false; }
-            if (mode & CLEAR_NODE_LINEAGE) lineage_data = LineageDataType();
-        }
-        
-        // Define virtual functions of derived class
-        inline CostType HeapKey() { return (f_score); }
-        
-        // ----------------------------------------------------------------------
-        // Functions to be overwritten by user node type.
-        // If functions in Algorithm class are overwritten, these will be ignored.
-        inline int getHashBin (void) { return (0); }
-        bool operator==(const NodeType& n)
-            { _dosl_default_fun_warn("'AStar::Node::operator==' OR 'AStar::Algorithm::equalTo'"); }
-        inline void getSuccessors (std::vector<NodeType>* s, std::vector<CostType>* c)
-            { _dosl_default_fun_warn("AStar::[Algorithm|Node]::getSuccessors"); }
-        inline CostType getHeuristics (void) { return ((CostType)0.0); }
-        inline bool bookmarkNode (void) { return (false); }
-        inline bool stopSearch (void) { return (false); }
-        #if _DOSL_EVENTHANDLER
-        void nodeEvent (unsigned int e) { }
-        #endif
-        inline void print (std::string head="", std::string tail="") {
-            _dosl_printf(_GREEN "%s (%x) %s" GREEN_, head.c_str(), this, tail.c_str());
-        }
-        // Derived functions. Can also be directly overwritten.
-        inline CostType getHeapKey (double subopEps) { return (g_score + (CostType)(subopEps*getHeuristics())); }
-    };
-
-
     template <class AlgDerived, class NodeType, class _CostType=double>  // CRTP
     class Algorithm
     {
@@ -213,6 +124,60 @@ public:
         Algorithm (const Algorithm& alg);
         Algorithm& operator=(const Algorithm& alg);
     };
+```
 
-};
+The `AStar::Node` class:
+
+```C++
+    template <class NodeType, class _CostType=double> // CRTP
+    class Node : public BinaryHeapElement
+    {
+    public:
+        typedef _CostType  CostType;
+        
+        // Utility for looking up algorithm name:
+        declare_alg_name("AStar"); // macro from '_planner_bits'
+        
+        // For keeping track of hash insertion (new node creation)
+        bool post_hash_insert_initiated;
+        
+        // Node specific variables
+        CostType f_score, g_score;
+        bool expanded; // Whether in closed list or not
+        LineageDataType lineage_data; // stores which start node the node came from
+        
+        // successors
+        _DOSL_SMALL_MAP<NodeType*,CostType> successors;
+        bool successors_created;
+        
+        // for reconstruction
+        NodeType* came_from;
+        
+        // -------------------------------------
+        // constructors
+        Node() : post_hash_insert_initiated(false),
+                      expanded(false), successors_created(false), came_from(NULL), lineage_data(LineageDataType()) { }
+        // pseudo-destructor
+        void clear_search_data (unsigned int mode = CLEAR_NODE_SUCCESSORS);
+        
+        // ----------------------------------------------------------------------
+        // Functions to be overwritten by user node type.
+        // If functions in Algorithm class are overwritten, these will be ignored.
+        inline int getHashBin (void) { return (0); }
+        bool operator==(const NodeType& n)
+            { _dosl_default_fun_warn("'AStar::Node::operator==' OR 'AStar::Algorithm::equalTo'"); }
+        inline void getSuccessors (std::vector<NodeType>* s, std::vector<CostType>* c)
+            { _dosl_default_fun_warn("AStar::[Algorithm|Node]::getSuccessors"); }
+        inline CostType getHeuristics (void) { return ((CostType)0.0); }
+        inline bool bookmarkNode (void) { return (false); }
+        inline bool stopSearch (void) { return (false); }
+        #if _DOSL_EVENTHANDLER
+        void nodeEvent (unsigned int e) { }
+        #endif
+        inline void print (std::string head="", std::string tail="") {
+            _dosl_printf(_GREEN "%s (%x) %s" GREEN_, head.c_str(), this, tail.c_str());
+        }
+        // Derived functions. Can also be directly overwritten.
+        inline CostType getHeapKey (double subopEps) { return (g_score + (CostType)(subopEps*getHeuristics())); }
+    };
 ```
