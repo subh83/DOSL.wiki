@@ -2,19 +2,19 @@
 For the `AStar` search algorithm, DOSL provides two class templates: `AStar::Node<>` and `AStar::Algorithm<>`. The declarations are as follows:
 ```C++
 template <class nodeType, class costType=double>  class AStar::Node;
-template <class nodeType, class costType=double>  class AStar::Algorithm;
+template <class AlgDerived, class nodeType, class costType=double>  class AStar::Algorithm;
 ```
 In order to use DOSL, a user needs to define two classes: _i._ A class describing a node (vertex) type, and, _ii._ a class describing the complete search problem. A user-defined node type should derive from the `AStar::Node<>` template, while the user-defined search problem class should derive from the `AStar::Algorithm<>` template. For example,
 ```C++
 class userNodeClass : public AStar::Node <userNodeClass, int>
 { /* (user code) */ }
 
-class userSearchProblemClass : public AStar::Algorithm <userNodeClass, int>
+class userSearchProblemClass : public AStar::Algorithm <userSearchProblemClass, userNodeClass, int>
 { /* (user code) */ }
 ```
-In either of the templates, `AStar::Node<>` or `AStar::Algorithm<>`, the first template parameter is the user-defined node class, while the second parameter is the type of the cost (usually a number type like integer of a floating-point type).
+In either of the templates, `AStar::Node<>` or `AStar::Algorithm<>`, the first template parameter is the derived class that is being defined. The last parameter is the type of the cost (usually a number type like integer of a floating-point type).
 
-Note how in the declaration of the declaration of the user-defined node class the first template parameter is the name of the class itself which is being declared. This syntax is known as a [Curiously Recurring Template Pattern (CRTP)](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern), and although it looks strange, it is a valid C++ semantic.
+Note how in the declaration of the user-defined classes the first template parameter is the name of the class itself which is being declared. This syntax is known as a [Curiously Recurring Template Pattern (CRTP)](https://en.wikipedia.org/wiki/Curiously_recurring_template_pattern), and although it looks strange, it is a valid C++ semantic.
 
 Inside the user-defined node class and the user-defined search problem class, the user needs to define some specific functions that give DOSL information about the problem such as structure of the graph, cost of edges, etc. Below we list the members of each of these classes that should or can be defined inside each of these user-defined classes, along with brief explanation for each:
 
