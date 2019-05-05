@@ -5,6 +5,13 @@ Welcome to the DOSL wiki! This page is under construction.
 Contents:
 --------
 1. [[Basic Usage (With Explanations)]]
-2. AStar algorithm:
-    1. [[Detailed Reference to the Members of the AStar class]]
-    2. [[AStar Algorithm Reference (Detailed Explanation)]]
+2. Provided Algorithms:
+    1. AStar algorithm:
+        1. [[Detailed Reference to the Members of the AStar class]]
+         2. [[AStar Algorithm Reference (Detailed Explanation)]]
+    2. ThetaStar algorithm:
+        1. 
+    3. SStar algorithm:
+        1. 
+3. Accompanying Utilities:
+    1. 
