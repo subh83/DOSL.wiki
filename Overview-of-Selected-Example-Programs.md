@@ -53,3 +53,12 @@ Output from example program `homotopy2d_PathPlanning` using S* search algorithm 
   <td align="center">Final paths</td>
  </tr>
 </table></p>
+
+----
+
+<p align="center"><table border=0 width=100%>
+<tr>
+  <td>Output from example program `map2d_Delaunay` using S* search algorithm showing the Delaunay triangulation from the Voronoi partitioning of an indoor environment with random initial points (requires OpenCV):</td>
+  <td><img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/SStar6_homotopy2d_PathPlanning__path.png" width="180"/></td>
+</tr>
+</table></p>
