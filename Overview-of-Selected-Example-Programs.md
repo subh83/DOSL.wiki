@@ -58,7 +58,7 @@ Output from example program `homotopy2d_PathPlanning` using S* search algorithm 
 
 <p align="center"><table border=0 width=100%>
 <tr>
-  <td width=60% valign=top>Output from example program <pre>map2d_Delaunay</pre> using S* search algorithm showing the Delaunay triangulation from the Voronoi partitioning of an indoor environment with random initial points (requires OpenCV):</td>
+  <td width=60% valign=top>Output from example program <code>map2d_Delaunay</code> using S* search algorithm showing the Delaunay triangulation from the Voronoi partitioning of an indoor environment with random initial points (requires OpenCV):</td>
   <td width=40%><a href="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/SStar8_map2d_Delaunay__DELAUNAY.png"><img src="http://subhrajit.net/files/externally-linked-files/images/github-DOSL/SStar8_map2d_Delaunay__DELAUNAY.png" width="250"/></a></td>
 </tr>
 </table></p>
