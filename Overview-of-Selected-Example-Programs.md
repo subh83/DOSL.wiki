@@ -37,7 +37,7 @@ Output from example program `map2d_VoronoiPartitioning` using S* search algorith
 
 ----
 
-Output from example program `homotopy2d_PathPlanning` using S* search algorithm showing the progress in finding shortest paths in two different homotopy classes by searching in the universal covering space of the environment (requires OpenCV):
+Output from example program `map2d_HomotopyPathPlanning` using S* search algorithm showing the progress in finding shortest paths in two different homotopy classes by searching in the universal covering space of the environment (requires OpenCV):
 
 <p align="center"><table border=0 width=100%>
  <tr>
