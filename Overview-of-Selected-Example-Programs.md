@@ -1,5 +1,5 @@
 
-Output from example program `map2d_PathPlanning` showing the progress of A* search algorithm in finding shortest path in an 8-connected grid graph (requires OpenCV):
+Output from example program `map2d_PathPlanning` showing the progress of A* search algorithm (with zero heuristic) in finding shortest path in an 8-connected grid graph (requires OpenCV):
 
 <p align="center"><table border=0 width=100%>
  <tr>
